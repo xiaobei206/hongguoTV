@@ -26,14 +26,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: xiaobei206/openhongguo
-          ref: 1e9334185a46033bcc4e3e30fc41f649958b1389
+          ref: 68fd4d23afd8f2688bae874b37ea1604b518cb79
           path: .build/openhongguo
 
       - name: Checkout pinned Android diagnostics patch
         uses: actions/checkout@v4
         with:
           repository: xiaobei206/kaixinguo-android
-          ref: dc8c63b492228e5a7ab83c53fed4e1521a3cc76d
+          ref: c69209cb1b61e7daa9c384ead14b501f9220f8c2
           path: .build/kaixinguo
 
       - name: Set up Go 1.26
@@ -57,6 +57,12 @@ jobs:
           sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Verify pinned openhongguo v1.0.2 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C .build/openhongguo rev-parse HEAD)" = "68fd4d23afd8f2688bae874b37ea1604b518cb79"
 
       - name: Patch, test and build the shared openhongguo Android AAR
         shell: bash
