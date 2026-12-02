@@ -1,3 +1,16 @@
+## [1.1.10] - 2026-12-02
+
+### 红果 V5 播放 SDK 同步
+- 正式 APK 的共享 Go SDK 源码从 11 月的旧固定提交升级到自有正式 Release `openhongguo v1.0.2`（commit `68fd4d23afd8f2688bae874b37ea1604b518cb79`）。
+- 更新开心果共享 SDK 诊断补丁到当前维护提交 `c69209cb1b61e7daa9c384ead14b501f9220f8c2`；构建前核验 SDK 完整 commit，Go SDK 与 Android binding 测试通过后才生成 AAR。
+- 同步新版单集 V5 播放请求体、分集 `content_type`、设备画像与签名链路；继续保留 single/multi、video_tab 和旧接口有界回退。
+- 保留电视遥控器焦点、Media3 ExoPlayer、CENC 渐进解密、观看记录、收藏、手机局域网接力与播放诊断，不改最低 Android 6.0/API 23。
+- Android 版本升至 `1.1.10` / `versionCode 21`。
+
+### 验证范围与边界
+- GitHub Actions 将执行 Go SDK / mobile core 测试、AAR 构建、TV 单元测试、Android Lint、正式签名 APK 构建、16 KB ELF/ZIP 对齐、签名证书一致性与 SHA-256。
+- CI 成功只证明构建和自动化回归路径；小米 E55A/E55S、东芝 75U6900C、华为智慧屏的真实播放、解码、切集时延和长时间稳定性仍需实机验收。
+
 # 更新日志
 
 ## [1.1.9] - 2026-11-24
