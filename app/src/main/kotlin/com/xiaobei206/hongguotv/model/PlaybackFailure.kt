@@ -74,6 +74,17 @@ object SdkDiagnostics {
         }
     }
 
+    fun recordManualReset(success: Boolean) {
+        val event = SdkApiTrace(
+            time = Instant.now().toString(),
+            message = if (success) "manual anonymous device reset: success" else "manual anonymous device reset: failed",
+        )
+        synchronized(lock) {
+            events.addLast(event)
+            while (events.size > MAX_EVENTS) events.removeFirst()
+        }
+    }
+
     fun snapshot(): List<SdkApiTrace> = synchronized(lock) { events.toList() }
 }
 
