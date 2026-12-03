@@ -1239,8 +1239,6 @@ class MainActivity : ComponentActivity() {
                     .setMessage("将更换本电视的匿名身份。不会删除收藏、观看历史、播放进度、缓存或设置。注册失败时 SDK 会尝试恢复原身份；新身份不保证一定能解决上游播放问题。")
                     .setNegativeButton("取消", null)
                     .setPositiveButton("确认更换") { _, _ ->
-                        val button = it
-                        button.isEnabled = false
                         lifecycleScope.launch {
                             val result = runCatching {
                                 model?.catalog?.resetDevice() ?: error("SDK 尚未初始化")
