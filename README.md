@@ -2,7 +2,7 @@
 
 面向 Android TV、电视盒子和可安装 APK 的智慧屏的红果短剧客户端。项目是个人维护的非官方客户端，与红果及电视品牌厂商无关联。
 
-当前发布版本：**1.1.10**（2026-12-02）
+当前发布版本：**1.1.11**（2026-12-03）
 
 ## 主要功能
 
@@ -25,18 +25,18 @@ TV 端与「开心果」手机/平板端独立发布，复用 openhongguo Kotlin
 - 设计和性能基准包括小米全面屏电视 E55A / E55S、东芝 75U6900C，以及可安装 Android APK 的华为智慧屏。
 - 不同电视固件对应用安装、遥控器按键和硬件解码器的处理可能不同；CI 构建通过不代表所有机型已经完成实机验收。
 
-## v1.1.10 · SDK v1.0.2
+## v1.1.11 · SDK v1.0.3
 
-- 正式 TV Release 固定使用自有 [openhongguo v1.0.2](https://github.com/xiaobei206/openhongguo/releases/tag/v1.0.2)，commit `68fd4d23afd8f2688bae874b37ea1604b518cb79`。
+- 正式 TV Release 固定使用自有 [openhongguo v1.0.3](https://github.com/xiaobei206/openhongguo/releases/tag/v1.0.2)，commit `c38e6e063173845b3f65f8f294981a38d41321ba`。
 - 开心果共享诊断补丁固定为 `c69209cb1b61e7daa9c384ead14b501f9220f8c2`；不跟随滚动 main。
 - 自动化会先校验 SDK commit，再运行 Go SDK、Android binding、TV 单元测试、Lint、Release 签名与 16 KB 对齐检查。
-- 当前版本：`1.1.10` / `versionCode 21`；最低 Android 6.0 / API 23 不变。
+- 当前版本：`1.1.11` / `versionCode 22`；最低 Android 6.0 / API 23 不变。
 
 ## 构建
 
 正式 CI 使用固定版本的 Go SDK 源码构建 Android AAR，而不是直接使用 Maven 上的旧 SDK 包：
 
-- openhongguo v1.0.2：`68fd4d23afd8f2688bae874b37ea1604b518cb79`
+- openhongguo v1.0.3：`c38e6e063173845b3f65f8f294981a38d41321ba`
 - 开心果共享 SDK 补丁：`c69209cb1b61e7daa9c384ead14b501f9220f8c2`
 - 工具链：Go 1.26、JDK 17、Android SDK 36、NDK 28.2.13676358，以及固定版本的 gomobile（见 Android CI 工作流）。
 
@@ -44,7 +44,7 @@ TV 端与「开心果」手机/平板端独立发布，复用 openhongguo Kotlin
 
     mkdir -p .build
     git clone https://github.com/xiaobei206/openhongguo .build/openhongguo
-    git -C .build/openhongguo checkout 68fd4d23afd8f2688bae874b37ea1604b518cb79
+    git -C .build/openhongguo checkout c38e6e063173845b3f65f8f294981a38d41321ba
     git clone https://github.com/xiaobei206/kaixinguo-android .build/kaixinguo
     git -C .build/kaixinguo checkout c69209cb1b61e7daa9c384ead14b501f9220f8c2
     export PATH="$(go env GOPATH)/bin:$PATH"

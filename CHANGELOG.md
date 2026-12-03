@@ -1,3 +1,13 @@
+## [1.1.11] - 2026-12-03
+
+### openhongguo v1.0.3 播放兼容性同步
+- 正式 APK 的共享 Go SDK 源码升级并固定为自有 Release `openhongguo v1.0.3`（commit `c38e6e063173845b3f65f8f294981a38d41321ba`）；构建前核验完整 commit。
+- 保留开心果共享 SDK 诊断补丁，重新执行 Go SDK/mobile core 测试并构建本地 AAR。
+- 同步 `fallback_api` 多候选编码兼容回退，优先尝试 H.264；ByteVC2/VVC-only 模型不再误报为有画面的视频流。
+- 继续保留 single/multi、video_tab 和旧接口回退、电视遥控器焦点、Media3、CENC 渐进解密、观看记录、收藏及局域网接力。
+- 版本升至 `1.1.11` / `versionCode 22`；最低 Android 6.0 / API 23 不变。
+- CI 将检查 Go SDK/mobile core、TV 单元测试、Lint、正式签名、16 KB 对齐及 SHA-256。真实电视播放仍须实机验收。
+
 ## [1.1.10] - 2026-12-02
 
 ### 红果 V5 播放 SDK 同步
