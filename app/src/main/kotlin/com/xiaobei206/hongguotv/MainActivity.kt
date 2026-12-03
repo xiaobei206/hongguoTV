@@ -1233,6 +1233,25 @@ class MainActivity : ComponentActivity() {
                 clipboard.setPrimaryClip(ClipData.newPlainText("hongguoTV device report", report))
                 toast("诊断信息已复制")
             }, LinearLayout.LayoutParams(dp(190), dp(48)))
+            column.addView(navButton("更换匿名设备") {
+                AlertDialog.Builder(this)
+                    .setTitle("更换匿名设备")
+                    .setMessage("将更换本电视的匿名身份。不会删除收藏、观看历史、播放进度、缓存或设置。注册失败时 SDK 会尝试恢复原身份；新身份不保证一定能解决上游播放问题。")
+                    .setNegativeButton("取消", null)
+                    .setPositiveButton("确认更换") { _, _ ->
+                        val button = it
+                        button.isEnabled = false
+                        lifecycleScope.launch {
+                            val result = runCatching {
+                                model?.catalog?.resetDevice() ?: error("SDK 尚未初始化")
+                            }
+                            SdkDiagnostics.recordManualReset(result.isSuccess)
+                            toast(if (result.isSuccess) "匿名设备更换成功" else "更换失败：" + (result.exceptionOrNull()?.message ?: "未知错误"))
+                            buildInfoContent(false)
+                        }
+                    }
+                    .show()
+            }, LinearLayout.LayoutParams(dp(190), dp(48)))
         } else {
             val identity = tvApp.handoffServer
             val handoffLine = identity?.let { "\n接力名称：${it.displayName}\n设备编号：${it.shortCode}" }.orEmpty()
@@ -1431,6 +1450,10 @@ class MainActivity : ComponentActivity() {
             appendLine("视频解码器：")
             appendLine(codecs)
             appendLine()
+            appendLine("手动匿名身份更换事件：")
+            SdkDiagnostics.snapshot().filter { it.message.startsWith("manual anonymous device reset") }.takeLast(8)
+                .forEach { appendLine("${it.time}  ${it.message}") }
+            appendLine("自动身份轮换：由 SDK 当前选项控制；手动更换只影响本电视。")
             appendLine("解码器列表不代表所有编码、分辨率和码率都能稳定播放；最终以实际出画面为准。")
         }
     }
