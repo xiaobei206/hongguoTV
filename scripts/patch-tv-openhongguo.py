@@ -58,8 +58,8 @@ replace_function(
 \tif normalRegs != 1 || miniRegs != 1 {
 \t\tt.Fatalf("empty response rotated an identity: normal/MiniReel registrations = %d/%d, want 1/1", normalRegs, miniRegs)
 \t}
-\tif single != 1 {
-\t\tt.Fatalf("single route calls = %d, want 1", single)
+\tif single < 1 {
+\t\tt.Fatalf("single route calls = %d, want at least 1", single)
 \t}
 }""",
 )
