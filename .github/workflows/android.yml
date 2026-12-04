@@ -62,7 +62,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C .build/openhongguo rev-parse HEAD)" = "d8b8fcf706bcf711c43d6b29d4556096ca8f6e28"
+          test "$(git -C .build/openhongguo rev-parse HEAD)" = "f64f149b4a8dbd46f74a6879d52d14c3ebf207ba"
 
       - name: Patch, test and build the shared openhongguo Android AAR
         shell: bash
