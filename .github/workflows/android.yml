@@ -26,14 +26,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: xiaobei206/openhongguo
-          ref: f64f149b4a8dbd46f74a6879d52d14c3ebf207ba
+          ref: d4080728a1ee077ac776314e3a33b9d9b39b1146
           path: .build/openhongguo
 
       - name: Checkout pinned Android diagnostics patch
         uses: actions/checkout@v4
         with:
           repository: xiaobei206/kaixinguo-android
-          ref: 8dab43f66c6a520ad0dd37920c8ba9160dc29f2f
+          ref: c179de8577f0a18f7b1702ab0111f8afdddd6fc2
           path: .build/kaixinguo
 
       - name: Set up Go 1.26
@@ -58,17 +58,18 @@ jobs:
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
-      - name: Verify pinned openhongguo v1.0.6 source
+      - name: Verify pinned openhongguo v1.0.7 source
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C .build/openhongguo rev-parse HEAD)" = "f64f149b4a8dbd46f74a6879d52d14c3ebf207ba"
+          test "$(git -C .build/openhongguo rev-parse HEAD)" = "d4080728a1ee077ac776314e3a33b9d9b39b1146"
 
       - name: Patch, test and build the shared openhongguo Android AAR
         shell: bash
         run: |
           set -euo pipefail
           python3 .build/kaixinguo/scripts/patch-openhongguo.py .build/openhongguo
+          python3 scripts/patch-tv-openhongguo.py .build/openhongguo
           cd .build/openhongguo
           go test ./...
           (cd bindings/mobile/core && go test ./...)

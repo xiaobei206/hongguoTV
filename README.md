@@ -1,3 +1,10 @@
+## v1.1.14 · openhongguo v1.0.7
+
+- 正式 TV APK 固定升级到自有 `openhongguo v1.0.7`（commit `d4080728a1ee077ac776314e3a33b9d9b39b1146`），沿用通过 Android CI 的共享诊断补丁 `c179de8577f0a18f7b1702ab0111f8afdddd6fc2`。
+- 接入独立 MiniReel 播放身份和两小时缓存；电视专用补丁继续禁止空 HTTP 200 触发身份刷新，但保留播放业务码 110001 的独立播放身份刷新。
+- 保留 TV 的空响应不自动轮换共享匿名身份策略、手动身份失败回滚、Android 6 / API 23、16 KB 对齐、Media3/CENC、遥控器、收藏/历史/进度和局域网接力。
+- 版本为 `1.1.14` / `versionCode 25`；真实电视首播、切集、硬件解码与长时间稳定性仍需实机验收。
+
 ## v1.1.13 · openhongguo v1.0.6
 
 - SDK 精确固定至自有 openhongguo v1.0.6（commit `f64f149b4a8dbd46f74a6879d52d14c3ebf207ba`），共享补丁固定为已通过开心果 Android CI 的 `8dab43f66c6a520ad0dd37920c8ba9160dc29f2f`。

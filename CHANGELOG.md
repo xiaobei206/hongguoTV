@@ -1,3 +1,12 @@
+## [1.1.14] - 2026-12-04
+
+### openhongguo v1.0.7：MiniReel 独立播放身份（保留 TV 空响应策略）
+- 电视端 SDK 固定升级到自有正式 `openhongguo v1.0.7`（commit `d4080728a1ee077ac776314e3a33b9d9b39b1146`）；共享诊断补丁固定到已通过开心果 Android CI 的 `c179de8577f0a18f7b1702ab0111f8afdddd6fc2`。
+- 接入独立 MiniReel 播放身份与两小时缓存；电视专用补丁将 `shouldRefreshMiniReel` 限定为播放业务码 110001，不因空 HTTP 200 刷新独立播放身份。
+- 新增 Go 回归测试：空响应保持同一片库和 MiniReel 身份，不消耗身份刷新；保留 v1.0.7 原有 110001 MiniReel 刷新测试与全局身份重置失效测试。
+- 保留 TV 专用空 HTTP 2xx 不自动重置共享匿名身份、明确 DEVICE_REJECTED 处理、手动身份失败回滚及本地收藏/历史/进度。
+- 版本升至 `1.1.14` / `versionCode 25`；CI 将继续验证 Go SDK/mobile core、TV 单测、Lint、正式签名、证书一致性、16 KB 对齐与 SHA-256。真实电视验收仍需实机执行。
+
 ## [1.1.13] - 2026-12-04
 
 ### openhongguo v1.0.6：V5 请求协议与 VideoTab 优先播放
