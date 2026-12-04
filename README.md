@@ -1,8 +1,10 @@
-## v1.1.12 · openhongguo v1.0.5 与手动匿名设备更换
+## v1.1.13 · openhongguo v1.0.6
 
-- SDK 精确固定至自有 openhongguo v1.0.5（commit `d8b8fcf706bcf711c43d6b29d4556096ca8f6e28`），共享补丁固定为 `05f8310bb46ef4a8cc1233228caa72c19b68a075`。
-- 诊断页面新增“更换匿名设备”，只更换当前电视身份；不删除收藏、历史、播放进度、缓存和设置。失败时 SDK 尝试恢复旧身份。
-- 保留 TV 专用空响应策略：HTTP 200 空响应不自动更换身份，显式播放业务码 110001 按限定次数处理。
+- SDK 精确固定至自有 openhongguo v1.0.6（commit `f64f149b4a8dbd46f74a6879d52d14c3ebf207ba`），共享补丁固定为已通过开心果 Android CI 的 `8dab43f66c6a520ad0dd37920c8ba9160dc29f2f`。
+- 详情、排行、弹幕同步 V5 签名和请求元数据，播放优先 VideoTab 并按 SDK 有界规则回退。
+- 保留 TV 专用空 HTTP 200 不自动换身份策略、明确 110001 边界、手动身份失败回滚、收藏、历史、播放进度、缓存和局域网接力。
+- 当前版本 `1.1.13` / `versionCode 24`；最低 Android 6.0 / API 23 不变。
+
 
 # 红果 TV（hongguoTV）
 

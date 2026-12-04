@@ -1,3 +1,12 @@
+## [1.1.13] - 2026-12-04
+
+### openhongguo v1.0.6：V5 请求协议与 VideoTab 优先播放
+- 电视端正式构建固定使用自有 openhongguo v1.0.6（commit `f64f149b4a8dbd46f74a6879d52d14c3ebf207ba`），并固定开心果共享补丁到已通过 Android CI 的 commit `8dab43f66c6a520ad0dd37920c8ba9160dc29f2f`。
+- 详情、排行和弹幕接口同步原生 V5 签名及请求元数据映射；播放取源优先 VideoTab，随后按 SDK 有界规则回退 single / multi / legacy 路由。
+- 每次播放候选切换均重新签名；认证、限流、无效参数和取消请求不盲目切换。保留匿名设备信息、手动换身份失败回滚，以及 TV 原有空 HTTP 200 响应不自动轮换身份的边界。
+- 保留 Android 6.0 / API 23、16 KB ELF/ZIP 对齐、Media3/CENC、电视焦点操作、收藏、历史、进度及局域网接力。
+- 版本升至 `1.1.13` / `versionCode 24`。CI 仍验证 Go SDK/mobile core、TV 单测、Lint、签名证书一致性、16 KB 对齐和 SHA-256；真实电视长时间播放与硬件解码仍需实机验证。
+
 ## [1.1.12] - 2026-12-03
 
 ### openhongguo v1.0.5 与手动匿名设备更换
