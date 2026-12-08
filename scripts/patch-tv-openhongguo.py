@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preserve hongguoTV-specific MiniReel empty-response behavior on openhongguo v1.0.7."""
+"""Preserve hongguoTV-specific MiniReel empty-response behavior on openhongguo v1.0.8."""
 from pathlib import Path
 import subprocess
 import sys
@@ -67,4 +67,4 @@ replace_function(
 for path in ("sdk/mini_reel.go", "sdk/mini_reel_route_test.go"):
     subprocess.run(["gofmt", "-w", str(ROOT / path)], check=True)
 
-print("Applied hongguoTV v1.0.7 policy: no MiniReel identity refresh on empty HTTP 200; keep playback 110001 refresh.")
+print("Applied hongguoTV v1.0.8 policy: no MiniReel identity refresh on empty HTTP 200; keep playback 110001 refresh.")

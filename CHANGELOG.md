@@ -1,3 +1,12 @@
+## [1.1.15] - 2026-12-08
+
+### openhongguo v1.0.8：HEVC VPS/DPB 感知 level 修复
+- 电视端正式构建固定升级到自有 `openhongguo v1.0.8`（tag peeled commit `1868fed07a6cbeb72fbef76d0730d89d7476ecde`）；构建前检查 tag 对应的完整源码 commit，不依赖滚动 main。
+- 新 SDK 同步 HEVC VPS decoded-picture-buffer（DPB）感知的 level 归一化：同时考虑分辨率、帧率和 VPS 声明的 DPB 容量，避免高参考帧 1080p 流被选到不满足 DPB 要求的 level。
+- 保留 hongguoTV 专用身份策略：空 HTTP 200/空体仍不触发 MiniReel 或共享匿名身份刷新；只对明确播放业务码 110001 保留 MiniReel 专用身份恢复。继续运行开心果共享诊断补丁并在 TV 补丁后复测。
+- 保留 Android 6.0 / API 23、Media3/CENC、16 KB ELF/ZIP 对齐、固定正式签名证书、收藏/历史/进度及手机局域网接力。
+- 版本升至 `1.1.15` / `versionCode 26`；CI 必须通过 SDK/mobile-core Go 测试、AAR 构建、TV 单测、Lint、签名校验、16 KB 对齐和 SHA-256。真实电视 HEVC 解码、切集和长时间稳定性仍需实机验证。
+
 ## [1.1.14] - 2026-12-04
 
 ### openhongguo v1.0.7：MiniReel 独立播放身份（保留 TV 空响应策略）
