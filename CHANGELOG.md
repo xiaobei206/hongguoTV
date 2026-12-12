@@ -1,3 +1,10 @@
+## [1.1.16] - 2026-12-12
+
+### 升级 openhongguo v1.1.0
+- Android TV 正式构建从自有 openhongguo v1.1.0（源码 commit `a2f0299e02a2a7a83d2a70de2ba3cff377d3c9a9`）构建 AAR，并在 CI 中校验固定源码 SHA。
+- 保留 TV 专用 SDK 诊断补丁、Media3/CENC 播放实现、16 KB ELF 对齐、固定正式签名证书与 Universal APK 交付。
+- 重新执行 SDK Go/mobile-core 测试、Android 单元测试、Lint、Release 构建、APK 元数据和签名指纹校验；目标电视解码与连续播放仍需实机验收。
+
 ## [1.1.15] - 2026-12-08
 
 ### openhongguo v1.0.8：HEVC VPS/DPB 感知 level 修复
