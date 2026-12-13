@@ -30,8 +30,8 @@ android {
         applicationId = "com.xiaobei206.hongguotv"
         minSdk = 23
         targetSdk = 35
-        versionCode = 27
-        versionName = "1.1.16"
+        versionCode = 28
+        versionName = "1.1.17"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

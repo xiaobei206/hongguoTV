@@ -108,6 +108,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var qualityButton: TextView
     private lateinit var retryButton: TextView
     private lateinit var diagnosticButton: TextView
+    private lateinit var handoffButton: TextView
     private lateinit var progressText: TextView
     private lateinit var playerFocusButtons: List<TextView>
     private var episodeDialog: AlertDialog? = null
@@ -960,13 +961,15 @@ class MainActivity : ComponentActivity() {
         val episodeSelectButton = navButton("选集") { openEpisodeDialog() }
         speedButton = navButton("倍速 1×") { chooseNextSpeed() }
         qualityButton = navButton("画质") { chooseNextQuality() }
+        handoffButton = navButton("接力到设备") { startHandoffToDevice() }
         row.addView(playButton, LinearLayout.LayoutParams(dp(126), dp(46)).apply { rightMargin = dp(7) })
         row.addView(previousEpisodeButton, LinearLayout.LayoutParams(dp(102), dp(46)).apply { rightMargin = dp(7) })
         row.addView(nextEpisodeButton, LinearLayout.LayoutParams(dp(102), dp(46)).apply { rightMargin = dp(7) })
         row.addView(episodeSelectButton, LinearLayout.LayoutParams(dp(90), dp(46)).apply { rightMargin = dp(7) })
         row.addView(speedButton, LinearLayout.LayoutParams(dp(108), dp(46)).apply { rightMargin = dp(7) })
-        row.addView(qualityButton, LinearLayout.LayoutParams(dp(90), dp(46)))
-        val focusButtons = listOf(playButton, previousEpisodeButton, nextEpisodeButton, episodeSelectButton, speedButton, qualityButton)
+        row.addView(qualityButton, LinearLayout.LayoutParams(dp(90), dp(46)).apply { rightMargin = dp(7) })
+        row.addView(handoffButton, LinearLayout.LayoutParams(dp(126), dp(46)))
+        val focusButtons = listOf(playButton, previousEpisodeButton, nextEpisodeButton, episodeSelectButton, speedButton, qualityButton, handoffButton)
         playerFocusButtons = focusButtons
         playerView.nextFocusUpId = playButton.id
         playerView.nextFocusDownId = playerSeek.id
@@ -1099,6 +1102,62 @@ class MainActivity : ComponentActivity() {
             progressText.text = "正在读取时长…"
         }
         renderPlayerState()
+    }
+
+    private fun startHandoffToDevice() {
+        val player = model?.player ?: run {
+            toast("播放器尚未准备好")
+            return
+        }
+        val seriesId = player.seriesID?.takeIf { it.isNotBlank() }
+        val episode = player.number
+        if (seriesId == null || episode < 1) {
+            toast("当前没有可接力的剧集")
+            return
+        }
+        handoffButton.isEnabled = false
+        handoffButton.text = "搜索设备…"
+        lifecycleScope.launch {
+            try {
+                val devices = PhoneHandoffClient.discover(this@MainActivity)
+                if (devices.isEmpty()) {
+                    toast("没有发现可接力设备。请在手机开启“接收接力播放”，或确认另一台电视位于同一局域网。")
+                    return@launch
+                }
+                val labels = devices.map { device ->
+                    val type = if (device.deviceType == "phone") "📱 手机" else "📺 电视"
+                    "$type · \${device.displayName}" + if (device.detail.isNotBlank()) "\n\${device.detail}" else ""
+                }.toTypedArray()
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("接力到设备")
+                    .setItems(labels) { _, index ->
+                        val target = devices.getOrNull(index) ?: return@setItems
+                        lifecycleScope.launch {
+                            handoffButton.isEnabled = false
+                            handoffButton.text = "正在接力…"
+                            try {
+                                val seconds = player.video.position.takeIf { it.isFinite() && it > 0.0 } ?: 0.0
+                                val positionMs = (seconds * 1000.0).toLong().coerceIn(0L, 86_400_000L)
+                                val result = PhoneHandoffClient.send(target, seriesId, episode, positionMs)
+                                toast(result.message)
+                                if (result.accepted && !player.paused) player.video.pause()
+                            } catch (error: Exception) {
+                                toast("设备接力失败：\${error.message ?: error.javaClass.simpleName}")
+                            } finally {
+                                handoffButton.isEnabled = true
+                                handoffButton.text = "接力到设备"
+                            }
+                        }
+                    }
+                    .setNegativeButton("取消", null)
+                    .show()
+            } catch (error: Exception) {
+                toast("搜索接力设备失败：\${error.message ?: error.javaClass.simpleName}")
+            } finally {
+                handoffButton.isEnabled = true
+                handoffButton.text = "接力到设备"
+            }
+        }
     }
 
     private fun sendPlaybackDiagnosticsToPhones() {
