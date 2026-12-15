@@ -1,3 +1,11 @@
+## [1.1.18] - 2026-12-15
+
+### OpenHongGuo v1.1.3：明文视频 DRM 误判修复
+- 正式 TV APK 升级到自有 OpenHongGuo v1.1.3，精确固定源码 commit `1709879da9a20c520e66fc12aeaacadd3419011f`；CI 在构建 AAR 前核对完整 SHA。
+- 修复明文 `video_tab` 视频携带遗留 `gear_des_key` / `check_info` 字段时被误判为 DRM、因缺少内容密钥而无法起播的问题；真正加密媒体的 DRM/CENC 处理不变。
+- 保留 TV 专用空 HTTP 200 不触发身份刷新、业务码 110001 才刷新 MiniReel 身份的补丁；CI 在 SDK 补丁后运行 Go/mobile-core、TV 单测、Lint、正式签名、16 KB ELF/ZIP 对齐和 SHA-256。
+- 版本升至 `1.1.18` / `versionCode 29`。CI 通过不替代目标电视上实际首播、切集及硬件解码验收。
+
 ## [1.1.17] - 2026-12-13
 
 ### 手机 / 电视双向接力（protocol v1）

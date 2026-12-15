@@ -1,3 +1,8 @@
+## 当前正式版本：1.1.18 / versionCode 29 · OpenHongGuo SDK v1.1.3
+
+- 固定构建自有 OpenHongGuo v1.1.3（commit `1709879da9a20c520e66fc12aeaacadd3419011f`），修复明文 video_tab 视频被旧 DRM 元数据误判的问题。
+- CI 验证 SDK/mobile-core、TV 单测、Lint、正式签名、16 KB ELF/ZIP 对齐和 SHA-256；真实电视首播、切集及硬件解码仍需目标设备验收。
+
 ## [1.1.15] - 2026-12-08
 
 ### openhongguo v1.0.8：HEVC VPS/DPB 感知 level 修复
