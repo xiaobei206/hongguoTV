@@ -1311,9 +1311,9 @@ class MainActivity : ComponentActivity() {
             }, LinearLayout.LayoutParams(dp(190), dp(48)))
         } else {
             val identity = tvApp.handoffServer
-            val handoffLine = identity?.let { "\n接力名称：${it.displayName}\n设备编号：${it.shortCode}" }.orEmpty()
+            val handoffLine = identity?.let { "\n接力名称：${it.displayName}\n设备编号：${it.shortCode}\n网页端口：${TvHandoffServer.WEB_HANDOFF_PORT}\n电视 IP：${it.localIpv4Addresses().joinToString(" / ").ifBlank { "请检查 Wi-Fi" }}" }.orEmpty()
             column.addView(text("版本：${BuildConfig.VERSION_NAME}\n最低系统：Android 6.0 / API 23\n播放器：Media3 ExoPlayer\n签名：hongguoTV 独立签名$handoffLine",
-                18f, 0xffd3dbe5.toInt()), LinearLayout.LayoutParams(-1, dp(190)))
+                18f, 0xffd3dbe5.toInt()), LinearLayout.LayoutParams(-1, dp(260)))
             if (identity != null) {
                 column.addView(navButton("修改电视显示名称") {
                     val input = EditText(this).apply {
