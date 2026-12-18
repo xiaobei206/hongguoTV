@@ -1,3 +1,8 @@
+## [1.1.20] - 2026-12-18
+
+- Add a browser-compatible local HTTP handoff receiver alongside the existing TCP/Bonjour receiver. The browser sends only episode identity and playback position; the TV resolves and plays content itself.
+- Show the TV's LAN IPv4 address, HTTP port 38764 and pairing code for direct local browser handoff. Align receiver identity probes, seven-day position validation, request de-duplication and playback acknowledgements with protocol v1.
+
 ## [1.1.19] - 2026-12-15
 
 ### 接力设备名称改为真实机型
