@@ -89,6 +89,7 @@ class TvHandoffServer(context: Context) {
     @Volatile private var available = false
     @Volatile private var serverSocket: ServerSocket? = null
     @Volatile private var webServerSocket: ServerSocket? = null
+    private val recentTransferIDs = linkedSetOf<String>()
     @Volatile private var serverPort = 0
     @Volatile private var registrationListener: NsdManager.RegistrationListener? = null
     @Volatile private var registrationInProgress = false
@@ -340,6 +341,13 @@ class TvHandoffServer(context: Context) {
         )
     }.getOrNull()
 
+    @Synchronized
+    private fun rememberTransferOnce(transferId: String): Boolean {
+        if (transferId.isBlank() || !recentTransferIDs.add(transferId)) return false
+        if (recentTransferIDs.size > 128) recentTransferIDs.firstOrNull()?.let { recentTransferIDs.remove(it) }
+        return true
+    }
+
     private fun writeReply(socket: Socket, reply: TvHandoffReply) {
         val json = JSONObject()
             .put("protocol", PROTOCOL_VERSION)
@@ -424,7 +432,6 @@ class TvHandoffServer(context: Context) {
                         .put("displayName", displayName)
                         .put("manufacturer", Build.MANUFACTURER.orEmpty().take(64))
                         .put("model", Build.MODEL.orEmpty().take(64))
-                        .put("shortCode", shortCode)
                         .put("deviceType", "tv")
                         .put("platform", "android-tv")
                         .put("appName", "hongguoTV")
@@ -478,6 +485,7 @@ class TvHandoffServer(context: Context) {
                     request.targetDeviceId != deviceId -> "目标电视身份不匹配"
                     form["pairingCode"] != shortCode -> "接力码不匹配，请核对电视界面显示的设备编号"
                     !available || listener == null -> "请先在电视「设备兼容性诊断」页面并保持前台运行"
+                    !rememberTransferOnce(request.transferId) -> "重复的接力请求已忽略"
                     else -> ""
                 }
                 if (reject.isNotEmpty()) {
@@ -556,14 +564,15 @@ class TvHandoffServer(context: Context) {
         val encoded = Base64.encodeToString(payload.toString().toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
         val html = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hongguoTV 接力回执</title><body style="font:16px system-ui;padding:24px;background:#111;color:#eee"><h2 id="title">正在接收电视回执…</h2><p id="message">此页只传递剧集信息，没有传输视频流。</p><script>(function(){try{var b=atob('$encoded');var bytes=Uint8Array.from(b,function(c){return c.charCodeAt(0)});var data=JSON.parse(new TextDecoder().decode(bytes));var result={type:data.type==='device_info_ack'?'beixiaoguo-device-info':'beixiaoguo-handoff-ack',transferId:data.transferId||'',ack:data};document.getElementById('title').textContent=data.type==='device_info_ack'?(data.accepted?'电视已连接':'电视尚未就绪'):(data.accepted&&data.state==='playing'?'电视已开始播放':'电视未确认播放');document.getElementById('message').textContent=data.message||'接力已处理';if(window.opener){window.opener.postMessage(result,'*');setTimeout(function(){window.close()},300)} }catch(e){document.getElementById('title').textContent='接力回执解析失败';document.getElementById('message').textContent='请检查电视和浏览器版本。'}})();</script></body>"""
         val bytes = html.toByteArray(Charsets.UTF_8)
-        val headers = "HTTP/1.1 200 OK
-Content-Type: text/html; charset=utf-8
-Content-Length: " + bytes.size + "
-Cache-Control: no-store
-X-Content-Type-Options: nosniff
-Connection: close
-
-"
+        val crlf = 13.toChar().toString() + 10.toChar()
+        val headers = listOf(
+            "HTTP/1.1 200 OK",
+            "Content-Type: text/html; charset=utf-8",
+            "Content-Length: " + bytes.size,
+            "Cache-Control: no-store",
+            "X-Content-Type-Options: nosniff",
+            "Connection: close",
+        ).joinToString(crlf) + crlf + crlf
         socket.getOutputStream().write(headers.toByteArray(Charsets.US_ASCII))
         socket.getOutputStream().write(bytes)
         socket.getOutputStream().flush()
